@@ -43,6 +43,17 @@ spec:
     nodePort: {{ .Values.minecraftServer.nodePort }}
     {{- end }}
     protocol: UDP
+  {{- if .Values.minecraftServer.nethernetTcp }}
+  # NetherNet handshake (TCP). Kubernetes allows one nodePort number per Service
+  # across protocols, so TCP has to live in this same Service as UDP.
+  - name: minecraft-tcp
+    port: {{ .Values.minecraftServer.serverPort }}
+    targetPort: minecraft-tcp
+    {{- if .Values.minecraftServer.nodePort }}
+    nodePort: {{ .Values.minecraftServer.nodePort }}
+    {{- end }}
+    protocol: TCP
+  {{- end }}
   {{- if .Values.minecraftServer.enableSSH }}
   - name: minecraft-ssh
     port: {{ default "2222" .Values.minecraftServer.exposedPortSSH }}

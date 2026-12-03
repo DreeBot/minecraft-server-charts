@@ -182,6 +182,10 @@ minecraftServer:
   emitServerTelemetry: false
   # Enable lan visibility.
   enableLanVisibility: false
+  # Bedrock 1.26+ only supports the NetherNet transport: a TCP handshake on the
+  # server port, then UDP gameplay. Expose TCP on the same port number as UDP.
+  # Unused (harmless) by older servers that still speak RakNet.
+  nethernetTcp: true
   # IPv4 UDP port of server. If using a nodePort, set serverPort and nodePort to the same value (e.g. 30000) so ping time displays.
   serverPort: 19132
   # type of kubernetes service to use
