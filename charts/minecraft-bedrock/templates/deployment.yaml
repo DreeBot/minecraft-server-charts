@@ -192,6 +192,13 @@ spec:
         - name: minecraft
           containerPort: {{ .Values.minecraftServer.serverPort }}
           protocol: UDP
+        {{- if .Values.minecraftServer.nethernetTcp }}
+        # NetherNet (the only transport in Bedrock 1.26+) does its handshake over
+        # TCP on the same port number as the UDP port.
+        - name: minecraft-tcp
+          containerPort: {{ .Values.minecraftServer.serverPort }}
+          protocol: TCP
+        {{- end }}
         {{- if .Values.minecraftServer.enableSSH }}
         - name: minecraft-ssh
           containerPort: 2222
